@@ -1,0 +1,53 @@
+# Respondent Covariates Can Lie
+## Definitions, supplementary Q&A and related concepts
+
+Companion to Jake Lee’s [*Respondent Covariates Can Lie: Evidence from Hierarchical Choice Models* (2026)](https://doi.org/10.2139/ssrn.7457138)
+
+## Definitions
+
+**The same respondent characteristic can be permissive in one model and justified in another.** The labels describe the prior treatment of its effects. Neither label tells us whether the characteristic is relevant, credible or worth collecting.
+
+In a hierarchical choice model, the population intercept vector γ₀ locates average preferences when the coded covariates are zero. Each additional covariate column q has a vector γq describing how the mean of those preferences shifts with a one-unit change in that covariate, holding the others fixed.
+
+**Permissive covariates.** In Lee’s terminology, a covariate receives permissive treatment when inclusion alone gives its effect vector the ordinary upper-level prior scale. That scale may allow considerable movement in the population mean. Extending the same latitude to every covariate gives the model considerable freedom to estimate differences between groups, even when those differences arise by chance.
+
+**Justified covariates.** In Lee’s implementation, each covariate has its own regularizing scale shared across its vector of effects. The model estimates that scale along with the effects. Weak evidence for a systematic preference shift favors shrinking the vector toward zero. Stronger evidence allows larger shifts. “Justified” describes how the model treats a candidate relationship. It does not certify that the relationship is real.
+
+Consider an indicator for heavy category use. Under either treatment, the analyst can include the same indicator for the same people and estimate the same number of coefficients. What changes is how readily the model can attribute an entire pattern of differences in brand, feature and price preferences to heavy use.
+
+## Supplementary Q&A
+
+### 1. Wasn’t the risk of overfitting respondent covariates already well understood?
+
+Researchers had identified the danger of estimating too many parameters. Earlier experiments also showed that even random group assignments could produce apparent segment differences. [Kurz and Binner’s review and experiments](https://bms-net.de/wp-content/uploads/2021/11/Which-are-the-Right-Covariates-in-HB-Estimation-Kurz-P.-Binner-S.-2011.pdf) document that concern.
+
+Lee asks a more specific question. Why should a prior flexible enough to locate the population mean also govern how far each respondent characteristic can move that mean? A warning about parameter count alone gives no reason to expect two models with the same covariates and the same number of upper-level regression coefficients to perform very differently. Lee’s placebo experiment illustrates how much the prior treatment can matter even when the analyst keeps every covariate.
+
+### 2. Wasn’t the original expectation that uninformative covariates would be relatively harmless?
+
+Yes. In a [Sawtooth Software forum discussion](https://community.sawtoothsoftware.com/lighthouse-studio/post/covariates-in-cbc-hb-tFsGHAQVT0Cwxm6?highlight=D5foII2RWNzM89v), Bryan Orme expressed his view that poorly chosen covariates should have little adverse effect on market simulations. Recalling a discussion with Peter Lenk, Orme wrote that one could “pretty much throw the ‘kitchen sink’ into it” and that “the results are very robust to useless covariates.” Orme explicitly qualified how widely he thought that expectation would hold. The account is Orme’s recollection.
+
+Lee put that expectation to a direct test. He shuffled a respondent characteristic twenty times to break its relationship with preferences, then included all twenty versions together. Under permissive treatment, the model found enough apparent structure to improve in-sample fit dramatically. Prediction for new respondents deteriorated sharply, and unsupported subgroup differences carried through to market simulations. The practical concern is that a simulator can give different pricing advice for groups defined by chance.
+
+### 3. If researchers had already investigated covariates, why were some of the warnings so mild?
+
+Consider the evidence behind one influential reassurance. [Orme and Howell (2009), Table 5](https://content.sawtoothsoftware.com/assets/8457c054-5abf-40b2-a833-7c67902f23dd), used seven of each respondent’s eight choices to estimate preferences and predicted the eighth, rotating the held-out task. Average probability assigned to the observed choice was 63.5% without covariates and 63.8% with five unscreened covariates. On that measure, the model looked remarkably robust.
+
+The seven observed choices matter. They help locate each person’s preferences even if the model has learned a poor relationship between respondent characteristics and preferences. For someone excluded entirely from estimation, the model has no such individual choice history to draw on. It must predict from the fitted population distribution conditional on that person’s characteristics.
+
+[Lee’s replication and extension](https://jake-redanalytics.github.io/papers/respondent-covariates-can-lie/replication/) compares those validation targets directly. It offers a plausible explanation for the earlier reassurance. **The industry may have underestimated the damage because a model can predict another choice for a familiar respondent while learning relationships that fail to transfer to a new one.**
+
+### 4. Does justified treatment make traditional warnings about parameter proliferation less relevant?
+
+Yes, in a specific and useful sense. In Lee’s twenty-placebo experiment, permissive treatment lowered mean log posterior predictive likelihood by 9.498 units per new respondent relative to the model without covariates. Justified treatment finished 0.047 units above that benchmark. The small difference amounts to essentially baseline performance. The model retained all twenty placebos.
+
+The practical benefit is one less judgment call. An analyst can include a candidate characteristic without having to decide in advance whether it deserves enough influence to move an entire preference profile. Under justified treatment, the model can give an uninformative characteristic very little influence. In a separate applied case, useful differentiation survived regularization. Together, those results show how Lee’s implementation can deliver the original promise in practice. Useful information can contribute while weak information largely gets out of the way.
+
+### How close is a related method?
+
+**Group shrinkage** is the broader statistical family. A group can consist of the effects of one covariate across all utilities, the effects of many covariates on one utility, or all dummy variables for a categorical predictor. Those choices impose different assumptions about which effects should move together.
+
+**Global shrinkage** gives all covariates a common degree of regularization. **Coefficient-specific shrinkage** lets individual effects shrink separately. **Variable selection** can exclude a predictor altogether. Each can address overfitting. None of those descriptions alone establishes that the method estimates a separate shared scale for each covariate’s effect vector.
+
+For a concrete comparison, follow one heavy-use indicator through two models. If both give its brand, feature and price effects a common, data-informed scale of their own, they share the central mechanism Lee describes. To establish mathematical equivalence, compare the prior distributions, the treatment of the intercept, the coding of the predictor and the covariance structure of the effects. A similar name or a similar prediction score cannot settle that question.
+
