@@ -1,0 +1,98 @@
+# Price Fixing — Jake Lee, Red Analytics, Inc. (2021)
+
+> Another consulting team designed and fielded the original choice experiment. The team contacted Jake Lee’s analytics group after its model produced revenue curves that kept rising with price. Lee investigated the design and tested alternatives in simulation.
+
+## Read the paper
+
+- [2021 conference paper with all six figures](./)
+- [Original proceedings, pp. 263–271](https://content.sawtoothsoftware.com/assets/6a67030b-8548-429f-8f20-14afd5247af2#page=279)
+
+## Author’s retrospective and Q&A · December 2026
+
+The 2021 paper reports the simulation counts in Figure 5. The percentage reduction below is calculated from those counts. The guidance on validation and the illustrative pricing example are subsequent commentary.
+
+### 1. What did changing the experimental design accomplish?
+
+In Jake Lee’s 2021 simulation, replacing a consulting team’s original design with a D-efficient design reduced false indications of price seeking from 61 to 10 among the same 2,400 simulated consumers. Both designs used ten tasks with three products per task.
+
+That 84% reduction measures how often the model got the direction of price sensitivity wrong. The simulation did not measure an improvement in revenue forecast accuracy.
+
+| Design | Tasks per person | Products per task | Estimated positive price coefficients |
+| --- | ---: | ---: | ---: |
+| Original consulting team’s design | 10 | 3 | 61 |
+| D-efficient A | 10 | 3 | 10 |
+| D-efficient B | 12 | 4 | 5 |
+
+Design B added two tasks and a fourth product per task. The drop from ten errors to five cannot be attributed to extra tasks alone. Figure 6, the “error cliff,” plots D-error as task count changes for optimized designs. It does not compare sign-error rates across task counts for random designs.
+
+The original consulting team estimated positive price coefficients for roughly a third of its respondents. Their true preferences were unknown. In the simulation, Lee verified that all 2,400 consumers had negative price coefficients. The simulation shows how sign errors can arise. It cannot tell us how many of the original respondents were misclassified.
+
+### 2. How could a price-sensitive shopper appear to prefer higher prices?
+
+In the first questionnaire version Lee reviewed, Brand 1 appeared four times. In all four tasks, Brand 3 appeared alongside it at a higher price. A shopper who consistently chose Brand 3 would also have chosen the more expensive of the two every time. Those comparisons leave a question unanswered. Would the shopper still choose Brand 3 if the price order were reversed?
+
+### 3. What makes a choice experiment efficient?
+
+The purpose of experimental design is to maximize what we learn from each respondent.
+
+Suppose we already expect shoppers to prefer a lower price for the same product. What we want to learn is how much more they will pay for a preferred brand. Offering that brand at the lowest price may tell us very little about the premium shoppers will accept.
+
+A D-efficient design can use prior information about likely preferences to select tasks that help estimate those trade-offs more precisely. Researchers can use judgment or pilot data to specify plausible values and test how the design performs when those assumptions are wrong.
+
+In the original study, attribute levels were balanced across 300 questionnaire versions. Each respondent saw only one. Lee recommended evaluating individual versions even after optimization. The repeated brand pairing illustrates one problem he found. D-optimality measures information about the parameters under an assumed model. It does not guarantee that every pair of brands appears in both price orders.
+
+### 4. Can a larger sample resolve apparent price seeking?
+
+Adding respondents can improve estimates of the population distribution. In a hierarchical Bayes model, that can also improve individual estimates through information shared across respondents. But adding shoppers gives us no new choices from the shopper whose price sensitivity we are trying to estimate.
+
+When the problem is too little information about an individual’s trade-offs, more informative tasks or additional tasks for that person address the problem directly.
+
+### 5. What does the study tell us about random and D-efficient designs?
+
+The sixfold difference in sign errors concerned one field design and one D-efficient replacement with the same task count and number of alternatives. On page 266, Lee questioned the original analyst’s description of the field design as random. The study did not establish how many additional tasks a random design would need to achieve comparable results.
+
+A design optimized with every coefficient set to zero assumes equal choice probabilities within each task for purposes of design. It can still improve how attribute levels vary across alternatives. It leaves out prior information about which alternatives shoppers are likely to prefer.
+
+A comparison using only zero coefficients cannot establish the value of incorporating prior information. To evaluate that question, compare designs at the same respondent burden and vary the accuracy of the prior assumptions.
+
+### 6. Can’t we simply constrain price coefficients to be negative?
+
+A penalty can discourage positive estimates. Modeling the coefficient as the negative exponential of an unconstrained parameter forces it below zero. Replacing positive estimates with zero after estimation assigns those shoppers no price sensitivity without refitting the other coefficients.
+
+Each approach can change the estimated distribution of price sensitivity and the resulting forecasts. Compare the alternatives with an unconstrained model and examine what each gains or sacrifices in parameter recovery, prediction and estimated response to price changes.
+
+A constraint can enforce an assumption. It cannot recover information that the experimental design failed to collect.
+
+### 7. Does accurately predicting market share establish that a model is suitable for pricing decisions?
+
+Suppose two models reproduce a brand’s current share of 30% at $5. Only the brand’s price changes. These figures are illustrative.
+
+| Brand price | Model A | Model B |
+| --- | ---: | ---: |
+| $5 | 30% | 30% |
+| $6 | 25% | 29% |
+| $7 | 19% | 30% |
+
+Model B predicts that raising the price from $6 to $7 increases share from 29% to 30%. If shoppers prefer a lower price for the same product, Model B fails a basic directional check. Model A passes that check. We still need evidence that it predicts the size of the decline accurately.
+
+Accurately reproducing existing market conditions provides insufficient evidence that a model can predict the consequences of changing them.
+
+### 8. What evidence would establish that a change to the design or model improves pricing research?
+
+A proposed improvement should be evaluated against the problem it claims to solve. Both the experimental conditions and the measures of success should reflect the intended application.
+
+- **Experimental relevance.** Does the evaluation reproduce the conditions under which the proposed improvement is expected to matter?
+- **Parameter recovery.** When true preferences are known through simulation, does the intervention improve recovery of the parameters relevant to the decision?
+- **Predictive generalization.** Does it improve predictions for respondents excluded from estimation?
+- **Internal coherence.** Do independent estimation chains converge to comparable solutions?
+- **Strategic robustness.** Does the model produce behaviorally credible responses to changes in market conditions?
+
+Two designs can produce similar overall parameter RMSE while differing substantially in how often the model gets the sign of an individual price coefficient wrong. If the claim concerns pricing forecasts, also test how accurately the model predicts changes in share when the brand changes its price.
+
+The scope of a conclusion should be limited to the conditions investigated and the outcomes measured.
+
+## Citation and original figures
+
+Lee, Jake (2021). “Price Fixing: Can You Construct an Experimental Design to Make Price-Sensitive Consumers Appear Price Seeking?” Proceedings of the Sawtooth Software Conference, April 2021, pp. 263–271. Figure 5 appears on printed page 268, PDF page 284.
+
+[Original paper, pp. 263–271](https://content.sawtoothsoftware.com/assets/6a67030b-8548-429f-8f20-14afd5247af2#page=279) · [Brand and price example, pp. 265–266](https://content.sawtoothsoftware.com/assets/6a67030b-8548-429f-8f20-14afd5247af2#page=281) · [Sign errors, Figure 5](https://content.sawtoothsoftware.com/assets/6a67030b-8548-429f-8f20-14afd5247af2#page=284) · [Task count and D-error, Figure 6](https://content.sawtoothsoftware.com/assets/6a67030b-8548-429f-8f20-14afd5247af2#page=286)
