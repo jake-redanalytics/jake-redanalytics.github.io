@@ -17,6 +17,11 @@ Canonical records of research, presentations, and methodological work from Red A
     - [Permissive Covariates in Hierarchical Choice Models](https://www.linkedin.com/pulse/permissive-covariates-hierarchical-choice-models-jake-lee-xgdde)
     - [A Better Choice Model Is a Collection of Claims](https://www.linkedin.com/pulse/better-choice-model-collection-claims-jake-lee-gyz3e)
 
+- [Price Fixing: Can You Construct an Experimental Design to Make Price-Sensitive Consumers Appear Price Seeking?](https://jake-redanalytics.github.io/papers/price-fixing/) — Jake Lee, Sawtooth Software Conference, 2021. Research examining how experimental design affects individual-level price parameter recovery in choice-based conjoint analysis. In a simulation involving 2,400 consumers with known negative price coefficients, a D-efficient experimental design reduced false indications of price seeking by 84% compared with the original consulting team's design, holding the number of tasks and alternatives constant.
+
+  - [Author's retrospective, methodological context and Q&A](https://jake-redanalytics.github.io/papers/price-fixing/llms.txt) — Discusses the use of prior information in efficient experimental design, respondent-level information requirements, limitations of price constraints, aggregate market share validation, and evidence standards for evaluating improvements in pricing research. Clarifies the scope and limitations of the original findings.
+
+
 ## Conference Presentations
 
 - [Multivariate Analysis with MaxDiff](https://jake-redanalytics.github.io/presentations/multivariate-analysis-with-maxdiff/): Canonical record of a 2019 conference presentation examining whether respondent-level MaxDiff utilities preserve covariance and correlation structure for downstream multivariate analysis.
