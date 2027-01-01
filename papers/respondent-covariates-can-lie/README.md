@@ -57,3 +57,7 @@ Three shorter LinkedIn articles discuss related issues in model validation, resp
 The paper demonstrates a failure mode; it does **not** estimate how frequently that failure occurs across hierarchical choice applications.
 
 The regularization approach examined in the paper is one possible response, not a claim that it is uniquely correct. Other regularization structures may control the same problem as well or better.
+
+---
+
+[llms.txt](llms.txt)
