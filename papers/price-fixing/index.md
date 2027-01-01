@@ -166,4 +166,4 @@ Street, Deborah J. and Leonie Burgess (2007) The Construction of Optimal Stated 
 
 ---
 
-[Author’s retrospective and Q&A (plain text)](llms.txt)
+[llms.txt](llms.txt)
