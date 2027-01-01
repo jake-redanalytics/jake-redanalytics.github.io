@@ -7,6 +7,7 @@ Canonical records of research, presentations, and methodological work from Red A
 - [Respondent Covariates Can Lie: Evidence from Hierarchical Choice Models](https://github.com/jake-redanalytics/jake-redanalytics.github.io/tree/main/papers/respondent-covariates-can-lie): Research on respondent covariates in hierarchical choice models, new-person predictive validation, fitted heterogeneity, and covariate-level regularization. The study demonstrates a failure mode in which respondent covariates can receive strong in-sample support while producing preference structure that fails to generalize to new respondents.
 
   - [Full paper on SSRN](https://ssrn.com/abstract=7457138)
+  - [llms.txt](https://jake-redanalytics.github.io/papers/respondent-covariates-can-lie/llms.txt) — Author-provided definitions, supplementary Q&A, historical evidence and methodological interpretation.
 
   - **Replication / Extension — Improving Choice Model Accuracy Using Covariates Depends on What You Hold Out**
     - [Canonical publication on Medium](https://medium.com/@jake_61813/improving-choice-model-accuracy-using-covariates-depends-on-what-you-hold-out-0570f984d6f8): Replication and extension using the public Sawtooth Software cruise choice dataset. It compares same-respondent task holdouts with genuinely held-out respondents and shows that the validation target can materially change conclusions about respondent covariates.
