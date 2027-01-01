@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% assign origin = 'https://jake-redanalytics.github.io' %}
+{% for item in site.pages %}
+  {% assign suffix = item.url | slice: -5, 5 %}
+  {% assign last_char = item.url | slice: -1, 1 %}
+  {% assign filename = item.url | split: '/' | last %}
+  {% assign prefix = filename | slice: 0, 6 %}
+  {% unless item.sitemap == false or item.url == '/404.html' or prefix == 'google' and suffix == '.html' %}
+    {% if last_char == '/' or suffix == '.html' or filename == 'llms.txt' %}
+  <url><loc>{{ origin }}{{ item.url | replace: '/index.html', '/' | escape }}</loc></url>
+    {% endif %}
+  {% endunless %}
+{% endfor %}
+{% for file in site.static_files %}
+  {% assign ext = file.extname | downcase %}
+  {% unless file.sitemap == false %}
+    {% if file.name == 'llms.txt' or ext == '.pdf' %}
+  <url><loc>{{ origin }}{{ file.path | replace: ' ', '%20' | escape }}</loc></url>
+    {% endif %}
+  {% endunless %}
+{% endfor %}
+</urlset>
