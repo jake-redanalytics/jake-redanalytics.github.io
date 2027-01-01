@@ -18,7 +18,7 @@ Experimental design is a necessary component of choice experiments. It is the de
 
 Analysts observe weird model results on occasion and are asked to guess what they think is going on. It is not always easy to determine if consumers are just weird or if there was a misstep in the analysis process. A defective experimental design should be considered as a possible culprit when unintuitive results are spotted.
 
-In this paper we will review an experimental design that completely ruined the inference of the study. We will go in depth on what the issues were and provide some suggestions to avoid disaster in the future. If you would like to follow along, the experimental design file can be found at https://redanalytics.net/dumpsterfire. To keep the project confidential there are no attribute or level labels in the file, but we will do our best to describe the necessary components.
+In this paper we will review an experimental design that completely ruined the inference of the study. We will go in depth on what the issues were and provide some suggestions to avoid disaster in the future. If you would like to follow along, the experimental design file can be found at [Download the experimental design](CBC_Design_Masked.csv). To keep the project confidential there are no attribute or level labels in the file, but we will do our best to describe the necessary components.
 
 In the last section we will introduce the error cliff as a framework to help avoid design mistakes that result from clients or bosses pushing to include too many attributes or provide too few tasks.
 
